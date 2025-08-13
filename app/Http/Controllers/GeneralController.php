@@ -25,7 +25,10 @@ class GeneralController extends Controller
     }
 
     public function backend() {
-        return view('backend');
+        $equipe = Employe::all();
+        $posteOptions = Employe::getPosteOptions();
+        $roleOptions = Employe::getRoleOptions();
+        return view('backend', compact('equipe', 'posteOptions', 'roleOptions'));
     }
 
     public function store(Request $request) {
@@ -36,6 +39,7 @@ class GeneralController extends Controller
         $employe->phone = $request->phone;
         $employe->role = $request->role;
         $employe->poste = $request->poste;
+        $employe->salaire = $request->salaire;
         $employe->save();
         return redirect()->route('backend')->with('success', 'employé ajouté avec succès!');
     }

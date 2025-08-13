@@ -17,20 +17,8 @@ return new class extends Migration
             $table->string('prenom');
             $table->string('phone');
             $table->string('email')->unique();
-            $table->enum('poste', [
-                'logistique',
-                'comptabilité',
-                'réception',
-                'vente',
-                'direction'
-            ]);
-            $table->enum('role', [
-                "Ouvrier polyvalent", 
-                "employé polyvalent",
-                "comptable",
-                "assistant du régional manager",
-                "régional manager"
-            ]);
+            $table->string('poste');
+            $table->string('role');
             $table->decimal('salaire', 10, 2);
             $table->timestamps();
         });
