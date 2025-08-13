@@ -21,4 +21,8 @@ class GeneralController extends Controller
     public function produits() {
         return view('produits');
     }
+
+    public function backend() {
+        return view('backend');
+    }
 }
