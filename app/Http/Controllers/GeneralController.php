@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Employe;
 
 class GeneralController extends Controller
 {
@@ -15,8 +16,8 @@ class GeneralController extends Controller
     }
 
     public function equipe() {
-        $employes = Employe::all();
-        return view('equipe');
+        $equipe = Employe::all();
+        return view('equipe', compact('equipe'));
     }
 
     public function produits() {

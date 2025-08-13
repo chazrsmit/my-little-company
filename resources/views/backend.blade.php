@@ -6,7 +6,7 @@
 <h1>Backend</h1>
 
 {{-- Listing de tous les employés --}}
-@foreach ($employes as $employe)
+@foreach ($equipe as $employe)
     <p>{{$employe['nom']}}</p>
     <p>{{$employe['prenom']}}</p>
     <form action={{route('destroy', $employe->id)}} method="POST">
