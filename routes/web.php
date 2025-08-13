@@ -10,5 +10,6 @@ Route::get('/equipe', [GeneralController::class, 'equipe'])->name('equipe');
 Route::get('/produits', [GeneralController::class, 'produits'])->name('produits');
 Route::get('/backend', [GeneralController::class, 'backend'])->name('backend');
 
-
 // CRUD
+Route::post('/new', [GeneralController::class, 'store'])->name('add');
+Route::delete('/delete/{id}', [GeneralController::class, 'destroy'])->name('destroy');
