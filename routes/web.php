@@ -20,3 +20,6 @@ Route::post('/new', [GeneralController::class, 'store'])->name('add');
 Route::delete('/delete/{id}', [GeneralController::class, 'destroy'])->name('destroy');
 Route::post('/newProduit', [GeneralController::class, 'storeProduit'])->name('addProduit');
 Route::delete('/deleteProduit/{id}', [GeneralController::class, 'destroyProduit'])->name('destroyProduit');
+Route::post('/newMessage', [GeneralController::class, 'storeMessage'])->name('addMessage');
+Route::delete('/deleteMessage/{id}', [GeneralController::class, 'destroyMessage'])->name('destroyMessage');
+

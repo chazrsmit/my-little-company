@@ -5,24 +5,6 @@
 @section('content')
 <h1>Backend</h1>
 
-{{-- Display success message --}}
-@if(session('success'))
-    <div style="color: green; margin-bottom: 20px;">
-        {{ session('success') }}
-    </div>
-@endif
-
-{{-- Display validation errors --}}
-@if($errors->any())
-    <div style="color: red; margin-bottom: 20px;">
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
 {{-- Un form pour ajouter les employés --}}
 <h2>Ajouter un nouvel employé</h2>
 <form action={{route('add')}} method="POST">

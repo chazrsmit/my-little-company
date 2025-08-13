@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Employe;
 use App\Models\Produit;
+use App\Models\Message;
 
 class GeneralController extends Controller
 {
@@ -44,7 +45,8 @@ class GeneralController extends Controller
     }
 
     public function messages() {
-        return view('messages');
+        $messages = Message::all();
+        return view('messages', compact('messages'));
     }
 
     public function produitform() {
@@ -63,7 +65,8 @@ class GeneralController extends Controller
         $employe->save();
         return redirect()->route('backend')->with('success', 'employé ajouté avec succès!');
     }
-        public function storeProduit(Request $request) {
+    
+    public function storeProduit(Request $request) {
         $produit = new Produit();
         $produit->nom = $request->nom;
         $produit->type = $request->type;
@@ -73,15 +76,32 @@ class GeneralController extends Controller
         $produit->save();
         return redirect()->route('backproduits')->with('success', 'produit ajouté avec succès!');
     }
+    
+    public function storeMessage(Request $request) {
+        $message = new Message();
+        $message->nom = $request->nom;
+        $message->prenom = $request->prenom;
+        $message->phone = $request->phone;
+        $message->email = $request->email;
+        $message->sujet = $request->sujet;
+        $message->message = $request->message;
+        $message->save();
+        return redirect()->route('contact')->with('success', 'message envoyé avec succès!');
+    }
 
     public function destroy($id) {
         $employe = Employe::where('id', $id)->delete();
         return redirect()->route('backend')->with('success', 'employé supprimé avec succès!');
     }
 
-        public function destroyProduit($id) {
+    public function destroyProduit($id) {
         $produit = Produit::where('id', $id)->delete();
         return redirect()->route('backproduits')->with('success', 'Produit supprimé avec succès!');
+    }
+
+    public function destroyMessage($id) {
+        $message = Message::where('id', $id)->delete();
+        return redirect()->route('messages')->with('success', 'Message supprimé avec succès!');
     }
 
 }
