@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Employe;
+use App\Models\Produit;
 
 class GeneralController extends Controller
 {
@@ -38,11 +39,16 @@ class GeneralController extends Controller
     }
 
     public function backproduits() {
-        return view('backproduits');
+        $produits = Produit::all();
+        return view('backproduits', compact('produits'));
     }
 
     public function messages() {
         return view('messages');
+    }
+
+    public function produitform() {
+        return view('produitform');
     }
 
     public function store(Request $request) {
@@ -57,10 +63,25 @@ class GeneralController extends Controller
         $employe->save();
         return redirect()->route('backend')->with('success', 'employé ajouté avec succès!');
     }
+        public function storeProduit(Request $request) {
+        $produit = new Produit();
+        $produit->nom = $request->nom;
+        $produit->type = $request->type;
+        $produit->descriptif = $request->descriptif;
+        $produit->img = $request->img;
+        $produit->prix = $request->prix;
+        $produit->save();
+        return redirect()->route('backproduits')->with('success', 'produit ajouté avec succès!');
+    }
 
     public function destroy($id) {
         $employe = Employe::where('id', $id)->delete();
         return redirect()->route('backend')->with('success', 'employé supprimé avec succès!');
+    }
+
+        public function destroyProduit($id) {
+        $produit = Produit::where('id', $id)->delete();
+        return redirect()->route('backproduits')->with('success', 'Produit supprimé avec succès!');
     }
 
 }

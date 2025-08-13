@@ -3,7 +3,7 @@
 @section('title', 'Backend')
 
 @section('content')
-<h1>Backend</h1>
+<h1>Listing employés</h1>
 
 {{-- @if(session('success'))
     <div style="color: green; margin-bottom: 20px;">

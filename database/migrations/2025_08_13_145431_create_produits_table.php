@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('nom', 70);
             $table->string('type', 30);
-            $table->text('descriptif', 50);
-            $table->string('img');
-            $table->float('prix', 6, 2);
+            $table->text('descriptif', 50)->nullable();
+            $table->string('img')->nullable();
+            $table->float('prix', 6, 2)->nullable();
             $table->timestamps();
         });
     }
