@@ -31,6 +31,20 @@ class GeneralController extends Controller
         return view('backend', compact('equipe', 'posteOptions', 'roleOptions'));
     }
 
+    public function form() {
+        $posteOptions = Employe::getPosteOptions();
+        $roleOptions = Employe::getRoleOptions();
+        return view('form', compact('posteOptions', 'roleOptions'));
+    }
+
+    public function backproduits() {
+        return view('backproduits');
+    }
+
+    public function messages() {
+        return view('messages');
+    }
+
     public function store(Request $request) {
         $employe = new Employe();
         $employe->nom = $request->nom;
