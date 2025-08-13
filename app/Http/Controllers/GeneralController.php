@@ -10,7 +10,9 @@ use App\Models\Message;
 class GeneralController extends Controller
 {
     public function home() {
-        return view('home');
+        $equipe = Employe::all();
+        $produits = Produit::all();
+        return view('home', compact('equipe', 'produits'));
     }
 
     public function contact() {
@@ -23,7 +25,8 @@ class GeneralController extends Controller
     }
 
     public function produits() {
-        return view('produits');
+        $produits = Produit::all();
+        return view('produits', compact('produits'));
     }
 
     public function backend() {

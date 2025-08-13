@@ -1,11 +1,10 @@
-@extends('layouts.app')
+{{-- @extends('layouts.app')
 
 @section('title', 'Equipe')
 
 @section('content')
 <h1>Bienvenue sur la page équipe</h1>
 
-{{-- Listing de tous les employés --}}
 @foreach ($equipe as $employe)
     <div>
         <p><strong>Nom:</strong> {{$employe['nom']}}</p>
@@ -17,4 +16,27 @@
     </div>
 @endforeach
 
+@endsection --}}
+
+@extends('layouts.app')
+@section('title', 'Notre équipe')
+
+@section('content')
+<div class="container py-5">
+    <h1 class="text-center mb-4">Notre équipe</h1>
+    <div class="row g-4">
+        @foreach ($equipe as $employe)
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/300?random={{ $loop->index }}" class="card-img-top" alt="{{ $employe['nom'] }}">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ $employe['prenom'] }} {{ $employe['nom'] }}</h5>
+                    <p class="text-muted">{{ $posteOptions[$employe['poste']] ?? $employe['poste'] }}</p>
+                    <small class="text-secondary">{{ $roleOptions[$employe['role']] ?? $employe['role'] }}</small>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
 @endsection
