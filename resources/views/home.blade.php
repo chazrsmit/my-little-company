@@ -15,27 +15,36 @@
 @section('content')
 
 {{-- Carousel --}}
-<div id="homeCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+<div id="carouselAccueil" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
         <div class="carousel-item active">
-            <img src="https://source.unsplash.com/1600x600/?business,office" class="d-block w-100" alt="Entreprise">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Salle de réunion moderne" style="height: 600px; object-fit: cover;">
             <div class="carousel-caption d-none d-md-block">
-                <h5>Bienvenue chez My Little Company</h5>
-                <p>Innovation, qualité et proximité.</p>
+                <h5>Environnement Lumineux</h5>
+                <p>Des bureaux baignés de lumière naturelle pour une productivité optimale.</p>
             </div>
         </div>
         <div class="carousel-item">
-            <img src="https://source.unsplash.com/1600x600/?team,work" class="d-block w-100" alt="Équipe">
+            <img src="https://plus.unsplash.com/premium_photo-1683120730432-b5ea74bd9047?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Bureaux modernes et lumineux" style="height: 600px; object-fit: cover;">
             <div class="carousel-caption d-none d-md-block">
-                <h5>Une équipe dédiée</h5>
-                <p>Des experts à votre service.</p>
+                <h5>Réunions Collaboratives</h5>
+                <p>Des espaces conçus pour favoriser l'échange et la créativité.</p>
             </div>
         </div>
     </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselAccueil" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Précédent</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselAccueil" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Suivant</span>
+    </button>
 </div>
 
+
 {{-- Présentation --}}
-<section class="container text-center mb-5">
+<section class="container text-center my-5">
     <h2 class="mb-4">Qui sommes-nous ?</h2>
     <p class="lead">My Little Company est spécialisée dans le conseil, le développement et la fourniture de solutions innovantes pour les entreprises.</p>
 </section>
